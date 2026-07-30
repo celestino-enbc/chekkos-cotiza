@@ -3,19 +3,47 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Chekkos brand tokens — adjust to official brand manual */
+  --color-primary: #1f4c7a;
+  --color-primary-dark: #163a5f;
+  --color-primary-light: #2a6cb0;
+  --color-accent: #f04156;
+  --color-background: #eef2f6;
+  --color-bg-muted: #f5f7fa;
+  --color-bg-elevated: #ffffff;
+  --color-text: #1a1f24;
+  --color-text-muted: #5c6670;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1ebe57;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), system-ui, sans-serif;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  --background: var(--color-background);
+  --foreground: var(--color-text);
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(42, 108, 176, 0.12), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(240, 65, 86, 0.08), transparent 50%),
+    var(--color-background);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
 }

@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cotizador B2B Chekkos — cotiza.chekkosmx.com
 
-## Getting Started
+Wizard de presupuesto B2B en Next.js 15. Captura leads calificados y los canaliza a WhatsApp + correo de ventas.
 
-First, run the development server:
+## Stack
+
+- Next.js 15 (App Router) + TypeScript
+- Tailwind CSS + componentes estilo shadcn/ui
+- React Hook Form patterns + Zod
+- Framer Motion
+- Resend (correo) — opcional en local
+
+## Requisitos
+
+- Node.js 20+
+- npm 10+
+
+## Instalación
 
 ```bash
+cd cotiza
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variables de entorno
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Descripción |
+|----------|-------------|
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número `wa.me` sin `+` (ej. `5216648555275`) |
+| `SALES_EMAIL` | Destino del lead por correo |
+| `RESEND_API_KEY` | API key de [Resend](https://resend.com) |
+| `RESEND_FROM_EMAIL` | Remitente verificado en Resend |
 
-## Learn More
+Sin `RESEND_API_KEY`, el API registra el lead en consola y responde `{ ok: true }` (útil en desarrollo).
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run dev      # desarrollo
+npm run build    # producción
+npm run start    # servir build
+npm run lint     # ESLint
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
+### Vercel (recomendado)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Importa este repositorio en Vercel
+2. Configura las variables de entorno
+3. Dominio: `cotiza.chekkosmx.com` (CNAME al deployment)
+4. En Cloudflare DNS del dominio raíz: registro `cotiza` → Proxied o DNS only hacia Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Docker / Hetzner
+
+```bash
+cp .env.example .env.local   # completa valores
+docker compose up -d --build
+```
+
+La imagen usa `output: "standalone"` de Next.js.
+
+## Flujo
+
+1. Categoría → 2. Cantidad → 3. Presupuesto → 4. Plazo → 5. Contacto → Resumen  
+2. **Enviar por WhatsApp** abre `wa.me` y dispara `POST /api/lead` (fire-and-forget)
+
+## Cumplimiento
+
+- Checkbox obligatorio al aviso de privacidad (`/aviso-de-privacidad`)
+- El texto legal es placeholder — debe reemplazarlo el cliente/abogado
+- No hay base de datos; solo correo + WhatsApp
+
+## Estructura
+
+Ver carpetas `app/`, `components/wizard/`, `lib/`.
+
+## Marca
+
+Tokens CSS en `app/globals.css` (`--color-primary`, `--color-accent`, etc.).  
+Componente `components/Logo.tsx` listo para SVG oficial.
