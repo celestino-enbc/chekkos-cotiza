@@ -14,7 +14,7 @@ interface SummaryProps {
   data: LeadFormValues;
   submitting: boolean;
   onBack: () => void;
-  onWhatsApp: () => void;
+  onWhatsApp: () => void | Promise<void>;
 }
 
 export function Summary({ data, submitting, onBack, onWhatsApp }: SummaryProps) {

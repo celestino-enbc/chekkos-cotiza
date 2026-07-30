@@ -49,7 +49,7 @@ export function buildLeadEmailHtml(
 
   return `
     <div style="font-family:system-ui,sans-serif;color:#1a1f24;max-width:640px;">
-      <h2 style="color:#1f4c7a;margin:0 0 16px;">Nuevo lead — Cotizador Chekkos</h2>
+      <h2 style="color:#1a365d;margin:0 0 16px;">Nuevo lead — Cotizador Chekkos</h2>
       <table style="border-collapse:collapse;width:100%;font-size:14px;">${tableRows}</table>
       <p style="margin-top:16px;color:#5c6670;font-size:12px;">Origen: cotiza.chekkosmx.com</p>
     </div>

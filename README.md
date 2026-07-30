@@ -30,12 +30,24 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 | Variable | Descripción |
 |----------|-------------|
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número `wa.me` sin `+` (ej. `5216648555275`) |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número `wa.me` sin `+` (`5216648555275` = +52 1 664 855 5275) |
 | `SALES_EMAIL` | Destino del lead por correo |
 | `RESEND_API_KEY` | API key de [Resend](https://resend.com) |
 | `RESEND_FROM_EMAIL` | Remitente verificado en Resend |
+| `OPENWA_BASE_URL` | Base del gateway [OpenWA](https://www.open-wa.org/) (ej. `http://localhost:2785`) |
+| `OPENWA_API_KEY` | API key (`X-API-Key`) |
+| `OPENWA_SESSION_ID` | Sesión autenticada en OpenWA |
+| `OPENWA_SALES_CHAT_ID` | Destino `5216648555275@c.us` |
 
-Sin `RESEND_API_KEY`, el API registra el lead en consola y responde `{ ok: true }` (útil en desarrollo).
+Sin `RESEND_API_KEY`, el correo se registra en consola. Sin OpenWA configurado, se omite el envío API y el cliente sigue abriendo `wa.me`.
+
+### WhatsApp vía OpenWA
+
+Al enviar el lead, el API llama:
+
+`POST {OPENWA_BASE_URL}/api/sessions/{sessionId}/messages/send-text`
+
+con header `X-API-Key` y body `{ chatId, text }` ([docs](https://docs.open-wa.org/)). Además se abre `wa.me` para que el prospecto inicie el chat.
 
 ## Scripts
 
@@ -81,5 +93,5 @@ Ver carpetas `app/`, `components/wizard/`, `lib/`.
 
 ## Marca
 
-Tokens CSS en `app/globals.css` (`--color-primary`, `--color-accent`, etc.).  
-Componente `components/Logo.tsx` listo para SVG oficial.
+- Logo: `public/brand/chekkosmx-logo.png`
+- Tokens: `--color-primary` (#1A365D), `--color-accent` (#F85056) en `app/globals.css`

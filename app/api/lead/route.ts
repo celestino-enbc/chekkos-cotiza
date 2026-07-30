@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendLeadEmail } from "@/lib/email";
+import { sendLeadViaOpenWA } from "@/lib/openwa";
 import { rateLimit } from "@/lib/rate-limit";
 import { leadSchema } from "@/lib/schema";
 
@@ -46,18 +47,44 @@ export async function POST(request: Request) {
     );
   }
 
-  const result = await sendLeadEmail(parsed.data, {
+  const meta = {
     timestamp: new Date().toISOString(),
     userAgent: request.headers.get("user-agent") || "unknown",
     ip,
-  });
+  };
 
-  if (!result.ok) {
+  const [emailResult, openwaResult] = await Promise.all([
+    sendLeadEmail(parsed.data, meta),
+    sendLeadViaOpenWA(parsed.data),
+  ]);
+
+  // Soft-fail channels: succeed if email works OR OpenWA works OR OpenWA simply not configured
+  const openwaConfigured = Boolean(
+    process.env.OPENWA_BASE_URL && process.env.OPENWA_API_KEY,
+  );
+
+  if (!emailResult.ok && openwaConfigured && !openwaResult.ok) {
     return NextResponse.json(
-      { ok: false, error: result.error },
+      {
+        ok: false,
+        error: emailResult.error || openwaResult.error || "Error al notificar",
+      },
       { status: 502 },
     );
   }
 
-  return NextResponse.json({ ok: true });
+  if (!emailResult.ok && !openwaConfigured) {
+    return NextResponse.json(
+      { ok: false, error: emailResult.error },
+      { status: 502 },
+    );
+  }
+
+  return NextResponse.json({
+    ok: true,
+    channels: {
+      email: emailResult.ok,
+      openwa: openwaResult.ok,
+    },
+  });
 }

@@ -4,10 +4,10 @@
 
 :root {
   /* Chekkos brand tokens — adjust to official brand manual */
-  --color-primary: #1f4c7a;
-  --color-primary-dark: #163a5f;
-  --color-primary-light: #2a6cb0;
-  --color-accent: #f04156;
+  --color-primary: #1a365d;
+  --color-primary-dark: #122848;
+  --color-primary-light: #2a4a7a;
+  --color-accent: #f85056;
   --color-background: #eef2f6;
   --color-bg-muted: #f5f7fa;
   --color-bg-elevated: #ffffff;
@@ -18,8 +18,8 @@
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #1ebe57;
 
-  --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-display: var(--font-heading), system-ui, sans-serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-display: var(--font-outfit), system-ui, sans-serif;
 
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);

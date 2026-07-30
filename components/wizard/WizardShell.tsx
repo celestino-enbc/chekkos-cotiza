@@ -130,21 +130,23 @@ export function WizardShell() {
     return result.success ? result.data : null;
   };
 
-  const handleWhatsApp = () => {
+  const handleWhatsApp = async () => {
     const data = parsedLead();
     if (!data) return;
 
     setSubmitting(true);
     const url = buildWhatsAppUrl(data);
 
-    // Fire-and-forget email copy; do not block WhatsApp open
-    void fetch("/api/lead", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    }).catch(() => {
-      /* silent */
-    });
+    // Notify sales (email + OpenWA) without blocking the customer WhatsApp handoff
+    try {
+      await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+    } catch {
+      /* silent — still open WhatsApp for the lead */
+    }
 
     window.open(url, "_blank", "noopener,noreferrer");
     go("success", 1);
@@ -166,7 +168,7 @@ export function WizardShell() {
   return (
     <div className="mx-auto w-full max-w-xl">
       <header className="mb-6 flex items-center justify-between">
-        <Logo />
+        <Logo priority />
         <a
           href="https://chekkosmx.com"
           className="text-sm font-medium text-[var(--color-primary)] hover:underline"
